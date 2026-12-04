@@ -14,9 +14,13 @@ AND purchase_amount >= (
     FROM customer
 );
 
---3. which are the top 5 productwith the height average review rating
+--3. which are the top 5 product with the height average review rating
 select item_purchased,AVG(review_rating) as "Average Product Rating"
 from customer
 group by item_purchased
 order by avg(review_rating) desc
 limit 5;
+
+--4.Compare the average purchase amounts between standard and expert shipping.
+select shipping_type,
+ROUND 
